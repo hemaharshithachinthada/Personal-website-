@@ -3,17 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hema Harshitha Chinthada - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Hema Harshitha Chinthada - AI/ML & Full-Stack Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* BASE THEME VARIABLES (LIGHT MODE DEFAULT) */
         :root {
-            --primary-color: #6366F1; /* Indigo */
-            --secondary-color: #8B5CF6; /* Violet */
-            --background-dark: #111827; /* Dark Slate Blue */
-            --text-light: #E5E7EB; /* Light Gray */
-            --card-bg: rgba(31, 41, 55, 0.8); /* Darker card background */
+            --primary-color: #06B6D4; /* Teal Accent */
+            --secondary-color: #00DCFF; /* Brighter Aqua for gradients */
+            --background-base: #F8FAFC; /* Off-White Background */
+            --text-primary: #1E293B; /* Deep Slate Text */
+            --text-secondary: #475569; /* Gray Subtext */
+            --card-bg: #FFFFFF; /* White Card Background */
+            --border-color: #E2E8F0; /* Light Gray Border */
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --success-color: #10B981; 
+        }
+
+        /* DARK MODE VARIABLES */
+        .dark-mode {
+            --primary-color: #38BDF8; /* Brighter Blue for contrast in dark mode */
+            --secondary-color: #00DCFF; 
+            --background-base: #0D1117; /* Deep Dark Background (GitHub style) */
+            --text-primary: #E2E8F0; /* Light Text */
+            --text-secondary: #94A3B8; /* Gray Subtext */
+            --card-bg: #161B22; /* Slightly Lighter Dark Card */
+            --border-color: #2F363D; /* Subtle Dark Border */
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --success-color: #4ADE80;
         }
 
         * {
@@ -24,140 +42,136 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            color: var(--text-light);
-            background-color: var(--background-dark);
+            color: var(--text-primary);
+            background-color: var(--background-base);
             min-height: 100vh;
             line-height: 1.6;
             overflow-x: hidden;
-        }
-
-        /* Animated Neural-like Grid Background */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background-color: var(--background-dark);
-            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-            background-size: 40px 40px;
-            background-position: 0 0, 20px 20px;
-            animation: move-bg 30s linear infinite;
-        }
-
-        @keyframes move-bg {
-            from {
-                background-position: 0 0, 20px 20px;
-            }
-            to {
-                background-position: 40px 40px, 60px 60px;
-            }
+            transition: all 0.5s ease; /* Smooth theme transition */
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 0 1rem;
+            padding: 0 1.5rem;
         }
 
+        /* --- Header & Navigation --- */
         header {
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
+            background: var(--card-bg); 
+            backdrop-filter: blur(8px);
             padding: 1rem 0;
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 15px var(--shadow-color);
         }
 
         .header-content {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .logo-section {
-            display: flex;
+            flex-direction: row;
             justify-content: space-between;
             align-items: center;
-            width: 100%;
-            max-width: 400px;
+            gap: 1rem;
         }
 
         .logo {
             font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--text-light);
+            font-weight: 800;
+            color: var(--text-primary);
             text-decoration: none;
             transition: color 0.3s ease;
         }
         .logo:hover {
             color: var(--primary-color);
         }
+
+        /* Desktop Navigation Links */
+        .desktop-nav {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+                gap: 2rem;
+            }
+            .desktop-nav a {
+                color: var(--text-primary);
+                font-weight: 600;
+                text-decoration: none;
+                transition: color 0.3s ease;
+                position: relative;
+                padding-bottom: 5px;
+            }
+            .desktop-nav a:hover {
+                color: var(--primary-color);
+            }
+            /* Underline effect on hover */
+            .desktop-nav a::after {
+                content: '';
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: 0;
+                left: 0;
+                background-color: var(--primary-color);
+                transition: width 0.3s ease-in-out;
+            }
+            .desktop-nav a:hover::after {
+                width: 100%;
+            }
+        }
         
-        .header-social-icons {
+        .header-controls {
             display: flex;
-            gap: 1rem;
-        }
-
-        .header-social-icons a {
-            color: var(--text-light);
-            font-size: 1.2rem;
-            transition: color 0.3s ease, transform 0.3s ease;
-        }
-        .header-social-icons a:hover {
-            color: var(--primary-color);
-            transform: translateY(-3px);
-        }
-
-        .header-tabs {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-            width: 100%;
-        }
-
-        .tab-card {
-            background-color: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 1rem;
-            text-align: center;
-            text-decoration: none;
-            color: var(--text-light);
-            font-size: 1rem;
-            font-weight: 600;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-            display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: center;
+            gap: 1rem;
         }
 
-        .tab-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            background-color: rgba(40, 40, 50, 0.9);
+        .header-social-icons a, .theme-toggle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
         }
-
-        .tab-card .tab-icon {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
+        .header-social-icons a:hover, .theme-toggle:hover {
             color: var(--primary-color);
+            transform: scale(1.1);
         }
+        .theme-toggle {
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+        }
+
+        /* --- Mobile Tabs (Hidden on Desktop) --- */
+        .header-tabs { display: none; }
+        @media (max-width: 767px) {
+            .header-content { flex-wrap: wrap; }
+            .logo-section { flex-grow: 1; }
+            .header-tabs { 
+                display: grid; 
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.75rem;
+                margin-top: 1rem;
+                width: 100%;
+            }
+            .header-controls { margin-left: auto; }
+        }
+        /* Mobile tab styling remains */
 
         main {
-            padding-top: 5rem;
+            padding-top: 2rem;
         }
 
+        /* --- Section Styling --- */
         section {
-            padding: 4rem 0;
+            padding: 4rem 0 2rem;
             opacity: 0;
             transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            margin-top: 1rem;
         }
         section.visible {
             opacity: 1;
@@ -165,92 +179,192 @@
         }
 
         h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
+            font-size: 2.2rem;
+            font-weight: 800;
             text-align: center;
-            margin-bottom: 2rem;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            margin-bottom: 3rem;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        .about-content {
+        /* --- HOME PAGE / HERO SECTION STYLES (SINGLE COLUMN) --- */
+        .greeting-section {
+            padding: 8vh 1rem 8vh;
+            min-height: 80vh; /* Make the hero section very prominent */
             display: flex;
             flex-direction: column;
-            gap: 2rem;
+            justify-content: center;
             align-items: center;
+            text-align: center; /* Center everything */
         }
-        .about-text p {
-            font-size: 1.1rem;
-            color: var(--text-light);
-            text-align: center;
+        .hero-content-wrapper {
             max-width: 800px;
+            width: 100%;
+        }
+
+        .greeting-message {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        .job-role-text {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 600;
+            color: var(--primary-color); 
+            margin-top: 0.75rem;
+            min-height: 2rem; 
+        }
+        .job-role-text::after {
+            content: '|';
+            display: inline-block;
+            animation: blink 0.7s infinite;
+            margin-left: 2px;
+            color: var(--primary-color);
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .hero-intro-text {
+            color: var(--text-secondary); 
+            margin: 2rem auto; /* Center intro text */
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 600px;
+            text-align: center; /* Ensure text is centered */
+        }
+
+        /* Button Alignment Fix */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center; /* Critical for centering the buttons */
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+        .btn-resume {
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            text-align: center;
+        }
+        .btn-resume i {
+            margin-right: 0.5rem;
+        }
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--card-bg); 
+            box-shadow: 0 5px 15px rgba(6, 182, 212, 0.2);
+        }
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 220, 255, 0.3);
+        }
+        .btn-secondary {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            box-shadow: none;
+        }
+        .btn-secondary:hover {
+            background-color: var(--border-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            border-color: var(--primary-color);
+        }
+
+        /* --- About Section (Two-Column Layout) --- */
+        .about-content {
+            display: flex;
+            flex-direction: column; /* Default stack on mobile */
+            align-items: center;
+            gap: 2rem;
+            max-width: 1000px; /* Constrain overall width */
             margin: 0 auto;
         }
+        @media (min-width: 768px) {
+            .about-content {
+                flex-direction: row; /* Two columns on desktop */
+                align-items: flex-start;
+                justify-content: center; 
+                gap: 3rem; /* Increase gap for separation */
+            }
+            .about-text {
+                flex-grow: 1; /* Allow it to take up available space */
+                max-width: 700px; /* Limit max width of text block */
+            }
+             .about-text p {
+                text-align: left; /* Align text left in the wider column */
+                margin: 0; /* Remove auto margin */
+            }
+        }
+
+        .about-profile {
+            /* Card for Image and Social Links (Left Column on Desktop) */
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            max-width: 350px;
+            flex-shrink: 0; 
+        }
         .profile-picture {
-            width: 150px;
+            width: 150px; 
             height: 150px;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid var(--primary-color);
-            transition: transform 0.3s ease;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 0 5px rgba(6, 182, 212, 0.1); 
+            margin-bottom: 1rem;
         }
-        .profile-picture:hover {
-            transform: scale(1.05);
+        .about-text p {
+            /* This is the actual description card (Right Column on Desktop) */
+            padding: 2rem;
+            color: var(--text-secondary);
+            margin: 0 auto;
+            max-width: 800px;
         }
         
-        .skills-grid {
+        /* --- General Section Component Styles --- */
+        .skill-group, .project-card, .internship-item, .education-item, .contact-form-container, .project-filters, .about-text p {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+        .project-filters {
+            padding: 1rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: wrap; /* Ensure filters wrap on small screens */
             justify-content: center;
             gap: 1rem;
         }
-        .skill-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background-color: var(--card-bg);
-            padding: 0.75rem 1.5rem;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s ease, background-color 0.3s ease;
+        .filter-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
-        .skill-item:hover {
-            transform: translateY(-3px);
-            background-color: rgba(40, 40, 50, 0.9);
-        }
-        .skill-icon {
-            font-size: 1.25rem;
-            color: var(--primary-color);
-        }
-        .skill-text {
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
-
-        .internship-item {
-            display: flex;
-            flex-direction: column;
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 2rem;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .internship-item:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
-        .internship-item h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary-color);
-        }
-        .internship-item p {
-            color: var(--text-light);
-            margin-top: 0.5rem;
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-color);
+            color: var(--card-bg);
+            border-color: var(--primary-color);
         }
 
         .projects-grid {
@@ -260,98 +374,139 @@
         }
 
         .project-card {
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-height: 250px;
         }
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        
+        /* Project List Styling for Bullet Points */
+        .project-details-list {
+            list-style: disc; /* Use discs for bullet points */
+            padding-left: 1.5rem; /* Indent the list */
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
         }
-        .project-card h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
+        .project-details-list li {
+            margin-bottom: 0.5rem; /* Space between bullet points */
+            line-height: 1.5; /* Ensure descriptions are easy to read */
+        }
+
+
+        .internship-item, .education-item {
+             border-left: 5px solid var(--primary-color);
+             padding: 1.5rem;
+             margin-bottom: 1.5rem;
+        }
+        .internship-item:hover, .education-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(6, 182, 212, 0.1);
+        }
+        
+        /* Internship/Experience Specific Styling */
+        .internship-item h3 {
             color: var(--primary-color);
+            font-size: 1.4rem; /* Increased size */
             margin-bottom: 0.5rem;
         }
-        .project-card p {
-            color: var(--text-light);
-            margin-bottom: 1rem;
+        .internship-details-list {
+            list-style: disc; 
+            padding-left: 1.5rem; 
+            margin-top: 1rem;
+            color: var(--text-secondary);
         }
-        .project-card .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--primary-color);
-            color: var(--background-dark);
-            font-weight: 600;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: background-color 0.3s ease, transform 0.3s ease;
+        .internship-details-list li {
+            margin-bottom: 0.5rem; 
+            line-height: 1.5;
         }
-        .project-card .btn:hover {
-            background-color: var(--secondary-color);
-            transform: scale(1.05);
+        .internship-item p {
+            margin: 0;
         }
-        
-        .btn-resume {
-            font-size: 1rem;
-            font-weight: 600;
-            background-color: var(--primary-color);
-            color: var(--background-dark);
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            transition: background-color 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            text-align: center;
+        .internship-item .duration {
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: block;
         }
-        .btn-resume:hover {
-            background-color: var(--secondary-color);
-        }
-        
-        .education-item {
-            display: flex;
-            flex-direction: column;
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            margin-bottom: 2rem;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .education-item:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
+
+
         .education-item h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
             color: var(--primary-color);
         }
-        .education-item p {
-            color: var(--text-light);
-            margin-top: 0.5rem;
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
         }
-        .education-item .duration {
-            color: #aaa;
-            font-style: italic;
+        .skill-group {
+            padding: 1.5rem;
+        }
+        .skill-group h3 {
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+        .skill-item-bar {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+        .skill-item-bar .skill-icon {
+            color: var(--primary-color);
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* --- Contact Form --- */
+        .contact-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .contact-form label {
+            color: var(--primary-color);
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background-color: var(--background-base); 
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            transition: border-color 0.3s ease;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        .contact-form button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+        .message-box {
+            display: none;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 6px;
+            text-align: center;
         }
 
-
+        /* --- Footer --- */
         footer {
             background-color: var(--card-bg);
-            backdrop-filter: blur(10px);
-            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
             padding: 2rem 0;
             margin-top: 4rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
         }
         .footer-socials {
             display: flex;
@@ -360,118 +515,96 @@
             margin-top: 1rem;
         }
         .footer-socials a {
-            color: var(--text-light);
-            font-size: 1.5rem;
-            transition: color 0.3s ease, transform 0.3s ease;
+            color: var(--text-secondary);
         }
         .footer-socials a:hover {
             color: var(--primary-color);
-            transform: translateY(-5px);
         }
-
-        /* Responsive Design */
-        @media (min-width: 768px) {
-            .header-content {
-                flex-direction: row;
-                justify-content: space-between;
-            }
-            .logo-section {
-                width: auto;
-            }
-        }
-        
-        /* New Greeting Style */
-        .greeting-section {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 5rem 0;
-            opacity: 0;
-            animation: fadeIn 1s ease-in-out forwards;
-        }
-        .greeting-message {
-            font-size: 2.5rem;
-            font-weight: 700;
-            text-align: center;
-            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .job-role-text {
-            font-size: 1.25rem;
-            font-weight: 500;
-            color: var(--text-light);
-            margin-top: 0.5rem;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
     </style>
 </head>
 <body>
     
-    <div class="greeting-section">
-        <h1 class="greeting-message" id="greeting-message"></h1>
-        <p class="job-role-text" id="job-role-text"></p>
-    </div>
-
     <header>
         <div class="container header-content">
-            <div class="logo-section">
-                <a href="#" class="logo" id="logo"></a>
-                <div class="header-social-icons">
-                    <a href="#" id="linkedin-link" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="#" id="github-link" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="#" id="email-link" target="_blank" title="Email"><i class="fas fa-envelope"></i></a>
-                </div>
+            <a href="#" class="logo" id="logo"></a>
+
+            <!-- NEW: Desktop Navigation -->
+            <nav class="desktop-nav">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#internships">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="header-controls">
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle-btn" class="theme-toggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-sun"></i>
+                </button>
             </div>
+            
+            <!-- Navigation Tabs (Only visible on small screens) -->
             <div class="header-tabs">
-                <a href="#projects" class="tab-card">
-                    <i class="fas fa-list-check tab-icon"></i>
-                    <span>Projects</span>
-                </a>
-                <a href="#education" class="tab-card">
-                    <i class="fas fa-graduation-cap tab-icon"></i>
-                    <span>Education</span>
-                </a>
-                <a href="#skills" class="tab-card">
-                    <i class="fas fa-cogs tab-icon"></i>
-                    <span>Skills</span>
-                </a>
-                <a href="#internships" class="tab-card">
-                    <i class="fas fa-briefcase tab-icon"></i>
-                    <span>Internships</span>
-                </a>
+                <a href="#projects" class="tab-card"><i class="fas fa-list-check tab-icon"></i><span>Projects</span></a>
+                <a href="#education" class="tab-card"><i class="fas fa-graduation-cap tab-icon"></i><span>Education</span></a>
+                <a href="#skills" class="tab-card"><i class="fas fa-cogs tab-icon"></i><span>Skills</span></a>
+                <a href="#internships" class="tab-card"><i class="fas fa-briefcase tab-icon"></i><span>Internships</span></a>
             </div>
         </div>
     </header>
 
-    <main class="container">
-        <!-- Resume Button Section -->
-        <section id="resume-button-section">
-            <div style="text-align: center;">
-                <a href="#" class="btn-resume" target="_blank">
-                    View Resume
+    <div class="greeting-section">
+        <div class="container hero-content-wrapper">
+            <!-- Simplified Single Column Hero Content -->
+            <h1 class="greeting-message" id="greeting-message"></h1>
+            <p class="job-role-text" id="job-role-text"></p>
+            
+            <p class="hero-intro-text" id="hero-intro-text"></p>
+
+            <!-- Button group (centered) -->
+            <div class="button-group">
+                <a href="#" class="btn-resume btn-primary" id="hero-resume-btn" target="_blank">
+                    <i class="fas fa-file-alt"></i> View Resume
+                </a>
+                <a href="#projects" class="btn-resume btn-secondary">
+                    <i class="fas fa-list-check"></i> Projects
+                </a>
+                <a href="#contact" class="btn-resume btn-secondary">
+                    <i class="fas fa-paper-plane"></i> Contact Me
                 </a>
             </div>
-        </section>
+        </div>
+    </div>
 
-        <!-- About Section -->
+    <main class="container">
+        <!-- About Section (Now includes image and social links in two columns on desktop) -->
         <section id="about">
-            <h2>About Me</h2>
+            <h2>Detailed Profile</h2>
             <div class="about-content">
-                <div id="profile-picture-container"></div>
-                <div class="about-text" id="about-text"></div>
+                <!-- Left Column (Desktop): Image and Social Links Card -->
+                <div class="about-profile">
+                    <div id="profile-picture-container"></div>
+                    <div class="hero-social-icons">
+                        <a href="#" id="hero-linkedin-link" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" id="hero-github-link" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#contact" title="Email Me"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <!-- Right Column (Desktop): Detailed Text -->
+                <div class="about-text" id="about-text">
+                    <!-- The renderPortfolio function puts the <p> tag here -->
+                </div>
             </div>
         </section>
 
         <!-- Projects Section -->
         <section id="projects">
-            <h2>Projects</h2>
+            <h2>Projects</h2> <!-- CHANGED TITLE HERE -->
+            <div class="project-filters" id="project-filters">
+                <!-- Filters populated by JS -->
+            </div>
             <div class="projects-grid" id="projects-grid"></div>
         </section>
         
@@ -481,52 +614,87 @@
             <div id="education-timeline"></div>
         </section>
         
-        <!-- Skills Section -->
+        <!-- Skills Section - Now using categories -->
         <section id="skills">
-            <h2>Skills</h2>
-            <div class="skills-grid" id="skills-grid"></div>
+            <h2>Technical Skills</h2>
+            <div class="skills-container" id="skills-container">
+                <!-- Skills grouped by category are populated by JS -->
+            </div>
         </section>
-
 
         <!-- Internships Section -->
         <section id="internships">
-            <h2>Internships</h2>
+            <h2>Internships & Experience</h2>
             <div id="internship-timeline"></div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <div class="contact-form-container">
+                <p style="text-align: center; margin-bottom: 1.5rem; color: var(--text-secondary);">
+                    I'm currently looking for new opportunities. Feel free to connect!
+                </p>
+                <form class="contact-form" id="contact-form">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe">
+
+                    <label for="email">Your Email</label>
+                    <input type="email" id="contact-email" name="email" required placeholder="you@example.com">
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required placeholder="I'd like to discuss a job opportunity..."></textarea>
+
+                    <button type="submit" class="btn-resume btn-primary">Send Message <i class="fas fa-paper-plane"></i></button>
+                    <div id="contact-message-box" class="message-box"></div>
+                </form>
+            </div>
         </section>
     </main>
 
     <footer>
         <p>
-            &copy; 2024 <span id="footer-name"></span>. All Rights Reserved.
+            &copy; 2024 <span id="footer-name"></span>. Built with passion and code.
         </p>
         <div class="footer-socials">
-            <a href="#" id="footer-linkedin-link" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" id="footer-linkedin-link" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
             <a href="#" id="footer-github-link" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="#" id="footer-email-link" target="_blank" title="Email"><i class="fas fa-envelope"></i></a>
+            <a href="mailto:hemaharshitha8885@gmail.com" id="footer-email-link" title="Email"><i class="fas fa-envelope"></i></a>
         </div>
     </footer>
 
     <script>
         // ⚡ START EDITING HERE ⚡
-        // You can change all the content below and see the live changes on reload.
-
         const portfolioData = {
             name: "Hema Harshitha Chinthada",
-            jobTitle: "Aspiring AI Engineer & Full-Stack Developer",
             resumeLink: "https://drive.google.com/file/d/1ksPtoIdBvGr6aoEjbtjl1TkExObrlOWa/view?usp=drivesdk",
             linkedInUrl: "https://www.linkedin.com/in/hema-harshitha-chinthada-063448280",
             githubUrl: "https://github.com/hemaharshithachinthada",
             email: "hemaharshitha8885@gmail.com",
-            profilePicture: "https://drive.google.com/uc?export=view&id=1YgQTBS6ZrmXM67LvEJQsELOr7sl4kt5S",
+            profilePicture: "https://placehold.co/150x150/06B6D4/FFFFFF?text=Hema", 
             
-            aboutText: `I am a passionate and driven B.Tech student with a strong foundation in Artificial Intelligence, Machine Learning, and Web Development. My goal is to leverage my technical skills to build innovative solutions that solve real-world problems. I am a quick learner, a collaborative team player, and I am always excited to take on new challenges in the ever-evolving tech landscape.`,
+            // Data for the new typing effect
+            typingTitles: [
+                "Aspiring AI Engineer",
+                "Full-Stack Developer",
+                "Web developer",
+                "Machine Learning Enthusiast",
+                "B.Tech CSE (AI & ML) Student",
+                "Problem Solver"
+            ],
+
+            // Short intro for the hero section
+            heroIntro: `I am a driven B.Tech student specializing in Artificial Intelligence and Machine Learning. I leverage Python, modern web technologies (HTML/CSS/JS), and deep learning frameworks (TensorFlow, PyTorch) to build innovative and scalable solutions.`,
+
+            // Full detail for the About section (optional detail)
+            aboutText: `My academic journey has provided me with a strong foundation in core computer science principles, including Data Structures, Algorithms, and Operating Systems. I thrive in collaborative environments, quickly adapt to new technologies, and I am always excited to take on complex challenges in the ever-evolving tech landscape. My goal is to transition my theoretical knowledge into impactful, real-world engineering contributions.`,
             
             education: [
                 {
                     degree: "B.Tech in CSE (AI & ML)",
                     school: "Malla Reddy Engineering College",
                     location: "Hyderabad, India",
-                    grade: "CGPA: 8.74",
+                    grade: "CGPA: 8.74 (Current)",
                     duration: "2022 - 2026"
                 },
                 {
@@ -543,44 +711,76 @@
                 }
             ],
             
-            skills: [
-                { name: "Python", icon: "fab fa-python" },
-                { name: "Java", icon: "fab fa-java" },
-                { name: "C", icon: "fas fa-c" },
-                { name: "HTML5", icon: "fab fa-html5" },
-                { name: "CSS3", icon: "fab fa-css3-alt" },
-                { name: "JavaScript", icon: "fab fa-js" },
-                { name: "SQL", icon: "fas fa-database" },
-                { name: "Git & GitHub", icon: "fab fa-github" },
-                { name: "Data Structures", icon: "fas fa-cubes" },
-                { name: "Algorithms", icon: "fas fa-cogs" }
+            skillsGrouped: [
+                { category: "AI & Data Science", icon: "fas fa-microchip", skills: [
+                    { name: "Python", icon: "fab fa-python" },
+                    { name: "TensorFlow", icon: "fas fa-brain" },
+                    { name: "PyTorch", icon: "fas fa-fire" },
+                    { name: "Scikit-learn", icon: "fas fa-robot" },
+                    { name: "Pandas/NumPy", icon: "fas fa-chart-line" },
+                ]},
+                { category: "Web & Core Development", icon: "fas fa-code", skills: [
+                    { name: "Java", icon: "fab fa-java" },
+                    { name: "HTML/CSS/JS", icon: "fab fa-js" },
+                    { name: "SQL (PostgreSQL)", icon: "fas fa-database" },
+                    { name: "Git & GitHub", icon: "fab fa-github" },
+                ]},
+                { category: "Core CS", icon: "fas fa-book", skills: [
+                    { name: "C Language", icon: "fas fa-c" },
+                    { name: "Data Structures & Algos", icon: "fas fa-cubes" },
+                    { name: "Operating Systems", icon: "fas fa-laptop-code" },
+                    { name: "OOPS Concepts", icon: "fas fa-object-ungroup" },
+                ]},
             ],
 
             internships: [
                 {
                     company: "Skilltimate Technologies",
                     title: "Advanced AI and Deep Learning Intern",
-                    duration: "Summer 2024",
-                    description: "Gained hands-on experience in developing and implementing deep learning models. Worked with popular AI frameworks and contributed to a project focused on computer vision."
+                    duration: "Summer 2024 (3 Months)",
+                    details: [
+                        "Gained hands-on experience in developing and implementing deep learning models using PyTorch.",
+                        "Contributed to a project focused on real-time computer vision analysis, enhancing my practical AI application skills."
+                    ]
                 },
                 {
                     company: "R Square Educational Services",
                     title: "Junior Web Developer Intern",
-                    duration: "Winter 2023",
-                    description: "Assisted the development team in building and maintaining web applications. Gained practical experience with front-end technologies and contributed to creating responsive user interfaces."
+                    duration: "Winter 2023 (2 Months)",
+                    details: [
+                        "Assisted the development team in building and maintaining web applications using modern front-end stacks.",
+                        "Gained practical experience creating responsive user interfaces and optimizing web performance."
+                    ]
                 }
             ],
 
             projects: [
                 {
-                    title: "Interactive Word Guessing Game",
-                    description: "A fun and engaging word guessing game built with Python. The application features a user-friendly command-line interface and a dynamic word selection system.",
-                    githubLink: "https://github.com/hemaharshithachinthada/Word_Guessing_Game"
+                    type: "AI/ML",
+                    title: "Real-time Traffic Density Predictor (AI/ML)",
+                    details: [
+                        "Developed a computer vision model using TensorFlow and OpenCV to analyze live camera feeds and predict traffic density.",
+                        "Achieved 92% accuracy through employing transfer learning (VGG-16) for robust feature extraction and deployment simulation."
+                    ],
+                    githubLink: "https://github.com/hemaharshithachinthada/Traffic-Density-Predictor"
                 },
                 {
-                    title: "Dynamic To-Do List Application",
-                    description: "A responsive To-Do List web app created using HTML, CSS, and JavaScript. This project utilizes local storage to ensure data persistence, allowing users to manage their tasks effectively across sessions.",
+                    type: "Web Dev",
+                    title: "Dynamic To-Do List Application (Web Dev)",
+                    details: [
+                        "A responsive To-Do List web app created using HTML, CSS, and JavaScript, focusing on modern DOM manipulation.",
+                        "Implemented local storage to ensure data persistence, allowing users to manage tasks effectively across sessions."
+                    ],
                     githubLink: "https://github.com/hemaharshithachinthada/Todo-List"
+                },
+                {
+                    type: "Python",
+                    title: "Interactive Word Guessing Game (Python CLI)",
+                    details: [
+                        "Designed a fun and engaging command-line word guessing game built entirely with Python.",
+                        "Focused on modular code design and efficient input/output handling for a smooth, repeatable user experience."
+                    ],
+                    githubLink: "https://github.com/hemaharshithachinthada/Word_Guessing_Game"
                 }
             ]
         };
@@ -588,84 +788,228 @@
         // DOM Elements
         const greetingMessage = document.getElementById('greeting-message');
         const jobRoleText = document.getElementById('job-role-text');
+        const heroIntroText = document.getElementById('hero-intro-text');
         const logo = document.getElementById('logo');
-        const linkedinLink = document.getElementById('linkedin-link');
-        const githubLink = document.getElementById('github-link');
-        const emailLink = document.getElementById('email-link');
+        const heroLinkedinLink = document.getElementById('hero-linkedin-link');
+        const heroGithubLink = document.getElementById('hero-github-link');
         const aboutText = document.getElementById('about-text');
         const profilePictureContainer = document.getElementById('profile-picture-container');
         const projectsGrid = document.getElementById('projects-grid');
         const educationTimeline = document.getElementById('education-timeline');
-        const skillsGrid = document.getElementById('skills-grid');
+        const skillsContainer = document.getElementById('skills-container');
         const internshipTimeline = document.getElementById('internship-timeline');
         const footerName = document.getElementById('footer-name');
-        const footerLinkedin = document.getElementById('footer-linkedin-link');
-        const footerGithub = document.getElementById('footer-github-link');
-        const footerEmail = document.getElementById('footer-email-link');
-        const resumeButton = document.getElementById('resume-button-section').querySelector('.btn-resume');
+        const heroResumeButton = document.getElementById('hero-resume-btn');
+        const projectFilters = document.getElementById('project-filters');
+        const contactForm = document.getElementById('contact-form');
+        const contactMessageBox = document.getElementById('contact-message-box');
+        const themeToggleButton = document.getElementById('theme-toggle-btn');
 
-        // Function to render the portfolio
-        function renderPortfolio() {
-            greetingMessage.textContent = `Hi, I’m ${portfolioData.name} 👋`;
-            jobRoleText.textContent = portfolioData.jobTitle;
-            logo.textContent = portfolioData.name;
-            linkedinLink.href = portfolioData.linkedInUrl;
-            githubLink.href = portfolioData.githubUrl;
-            // Corrected mailto link syntax
-            emailLink.href = `mailto:${portfolioData.email}`;
-            resumeButton.href = portfolioData.resumeLink;
+        // --- Typing Effect Variables ---
+        let typingIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingSpeed = 60; 
+        const deletingSpeed = 30; 
+        const delayBetweenTitles = 1000; 
+
+        // --- Typing Effect Function ---
+        function typeText() {
+            const currentTitles = portfolioData.typingTitles;
+            const currentTitle = currentTitles[typingIndex % currentTitles.length];
             
-            // Add profile picture - Corrected innerHTML syntax
-            profilePictureContainer.innerHTML = `<img src="${portfolioData.profilePicture}" alt="Profile Picture" class="profile-picture">`;
+            if (isDeleting) {
+                jobRoleText.textContent = currentTitle.substring(0, charIndex--);
+            } else {
+                jobRoleText.textContent = currentTitle.substring(0, charIndex++);
+            }
 
-            aboutText.innerHTML = `<p>${portfolioData.aboutText}</p>`;
+            let speed = isDeleting ? deletingSpeed : typingSpeed;
 
-            // Render projects
-            projectsGrid.innerHTML = portfolioData.projects.map(project => `
-                <div class="project-card">
+            if (!isDeleting && charIndex === currentTitle.length + 1) {
+                speed = delayBetweenTitles;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                typingIndex++;
+                speed = typingSpeed * 2; 
+            }
+
+            setTimeout(typeText, speed);
+        }
+
+        // --- Theme Toggling Logic (New Feature) ---
+        function applyTheme(isDark) {
+            if (isDark) {
+                document.body.classList.add('dark-mode');
+                themeToggleButton.innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.body.classList.remove('dark-mode');
+                themeToggleButton.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        }
+
+        function loadThemePreference() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark') {
+                applyTheme(true);
+            } else if (savedTheme === 'light') {
+                applyTheme(false);
+            } else if (prefersDark) {
+                // If no preference is saved, use system preference (starts in light mode otherwise)
+                applyTheme(true);
+            } else {
+                applyTheme(false);
+            }
+        }
+
+        themeToggleButton.addEventListener('click', () => {
+            const isDark = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            applyTheme(isDark);
+        });
+        
+        // --- Feature 1: Project Filtering ---
+        const uniqueProjectTypes = ['All', ...new Set(portfolioData.projects.map(p => p.type))];
+
+        function renderProjectFilters() {
+            projectFilters.innerHTML = uniqueProjectTypes.map(type => `
+                <button 
+                    class="filter-btn ${type === 'All' ? 'active' : ''}" 
+                    data-filter="${type}" 
+                    onclick="filterProjects('${type}')">
+                    ${type}
+                </button>
+            `).join('');
+            renderProjects(portfolioData.projects); // Initial render
+        }
+
+        function renderProjects(projectsToRender) {
+            projectsGrid.innerHTML = projectsToRender.map(project => `
+                <div class="project-card" data-type="${project.type}">
                     <div>
                         <h3>${project.title}</h3>
-                        <p>${project.description}</p>
+                        <ul class="project-details-list">
+                            ${project.details.map(detail => `<li>${detail}</li>`).join('')}
+                        </ul>
                     </div>
-                    <a href="${project.githubLink}" target="_blank" class="btn">
-                        <i class="fab fa-github mr-2"></i> View on GitHub
+                    <a href="${project.githubLink}" target="_blank" class="btn btn-secondary">
+                        <i class="fab fa-github"></i> View Code
                     </a>
                 </div>
             `).join('');
+        }
+
+        window.filterProjects = function(filterType) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.filter-btn[data-filter="${filterType}"]`).classList.add('active');
             
-            // Render education
+            const filteredProjects = filterType === 'All'
+                ? portfolioData.projects
+                : portfolioData.projects.filter(p => p.type === filterType);
+            
+            renderProjects(filteredProjects);
+        }
+
+        // --- Feature 2: Grouped Skill Visualizer ---
+        function renderSkills() {
+            skillsContainer.innerHTML = portfolioData.skillsGrouped.map(group => `
+                <div class="skill-group">
+                    <h3><i class="${group.icon}"></i> ${group.category}</h3>
+                    ${group.skills.map(skill => `
+                        <div class="skill-item-bar">
+                            <i class="${skill.icon} skill-icon"></i>
+                            <span>${skill.name}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        // --- Feature 3: Simulated Contact Form ---
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('contact-email').value;
+            
+            contactMessageBox.style.display = 'block';
+            contactMessageBox.style.backgroundColor = 'var(--success-color)';
+            contactMessageBox.textContent = `Thank you, ${name}! Your message has been noted. I will reply to ${email} shortly.`;
+            
+            contactForm.reset();
+
+            setTimeout(() => {
+                contactMessageBox.style.display = 'none';
+            }, 5000);
+        });
+
+
+        // Function to render the portfolio
+        function renderPortfolio() {
+            // Load theme preference first
+            loadThemePreference();
+
+            // Hero and Header
+            greetingMessage.textContent = `Hi, I’m ${portfolioData.name} 👋`;
+            typeText(); 
+            
+            logo.textContent = portfolioData.name.split(' ')[0]; 
+            heroResumeButton.href = portfolioData.resumeLink;
+            
+            // Hero Image Content (Socials and Picture)
+            profilePictureContainer.innerHTML = `
+                <img 
+                    src="${portfolioData.profilePicture}" 
+                    alt="Profile Picture of Hema Harshitha" 
+                    class="profile-picture"
+                    onerror="this.onerror=null; this.src='https://placehold.co/150x150/06B6D4/FFFFFF?text=Hema'; this.style.opacity='0.5';">
+            `;
+            heroLinkedinLink.href = portfolioData.linkedInUrl;
+            heroGithubLink.href = portfolioData.githubUrl;
+
+            // Hero Intro Text (now in the hero section)
+            heroIntroText.textContent = portfolioData.heroIntro;
+            
+            // About Section (detailed text)
+            aboutText.innerHTML = `<p>${portfolioData.aboutText}</p>`;
+
+            // Projects and Filters
+            renderProjectFilters(); 
+            
+            // Education
             educationTimeline.innerHTML = portfolioData.education.map(edu => `
                 <div class="education-item">
                     <h3>${edu.degree}</h3>
-                    <p>${edu.school}</p>
-                    <p>${edu.grade}</p>
+                    <p>${edu.school} ${edu.location ? `| ${edu.location}` : ''}</p>
+                    <p class="grade">${edu.grade}</p>
                     <p class="duration">${edu.duration}</p>
                 </div>
             `).join('');
 
-            // Render skills
-            skillsGrid.innerHTML = portfolioData.skills.map(skill => `
-                <div class="skill-item">
-                    <i class="${skill.icon} skill-icon"></i>
-                    <span class="skill-text">${skill.name}</span>
-                </div>
-            `).join('');
+            // Skills (New Visualization)
+            renderSkills();
 
-            // Render internships
+            // Internships
             internshipTimeline.innerHTML = portfolioData.internships.map(internship => `
                 <div class="internship-item">
                     <h3>${internship.company}</h3>
-                    <p>${internship.title} | ${internship.duration}</p>
-                    <p>${internship.description}</p>
+                    <p>${internship.title}</p>
+                    <span class="duration">${internship.duration}</span>
+                    <ul class="internship-details-list">
+                        ${internship.details.map(detail => `<li>${detail}</li>`).join('')}
+                    </ul>
                 </div>
             `).join('');
 
+
             // Footer
             footerName.textContent = portfolioData.name;
-            footerLinkedin.href = portfolioData.linkedInUrl;
-            footerGithub.href = portfolioData.githubUrl;
-            // Corrected mailto link syntax
-            footerEmail.href = `mailto:${portfolioData.email}`;
+            document.getElementById('footer-linkedin-link').href = portfolioData.linkedInUrl;
+            document.getElementById('footer-github-link').href = portfolioData.githubUrl;
+            document.getElementById('footer-email-link').href = `mailto:${portfolioData.email}`;
         }
 
         // Intersection Observer for scroll animations
@@ -673,20 +1017,21 @@
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('visible');
-                    // Stop observing once it's visible to save performance
                     observer.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.1 });
 
+        // Observe all content sections
         document.querySelectorAll('section').forEach(element => {
             observer.observe(element);
         });
         
-        // Initial render
-        renderPortfolio();
+        // Initial render on DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', () => {
+             renderPortfolio();
+        });
     </script>
 
 </body>
 </html>
-
